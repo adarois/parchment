@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parchment: a quiet wall for everything you make</title>
+<meta name="description" content="a free little mac app to keep your pictures, songs, notes and writing on one big wall. no account, no likes, no feed.">
+<meta property="og:title" content="parchment"><meta property="og:description" content="a quiet wall for everything you make."><meta property="og:type" content="website">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="pictures/icon.png"><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--rose:#d3cba7;--night:#000;--ui:"Instrument Sans",system-ui,sans-serif;--old:"Inknut Antiqua",Georgia,serif;--rule:1px solid #000;--side:clamp(20px,5vw,80px);--gap:clamp(56px,11vh,120px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;text-transform:lowercase;font:400 15.5px/1.65 var(--ui);color:#000;background:#fff}
+h1,h2,p,ol{margin:0;padding:0}h1,h2{font-family:var(--old);font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,36px);line-height:1.25}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}:focus-visible{outline:2px solid #000;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border:1px solid #000;background:#000;color:#fff;font:inherit;letter-spacing:-.02em;text-decoration:none;text-transform:inherit;border-radius:0;cursor:pointer}
+.btn:hover{background:#fff;color:#000}
+#hello{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(82vh,760px);border-bottom:var(--rule)}
+#hello>div:first-child{display:flex;flex-direction:column;padding:26px var(--side) clamp(36px,8vh,80px)}
+#hello b{font:500 20px/1.3 var(--old);letter-spacing:-.02em;margin-bottom:auto}
+h1{font-size:clamp(34px,5vw,74px);line-height:1.16;margin-top:48px}
+#hello p{max-width:30em;margin:20px 0 28px;font-size:17px}#hello .btn{align-self:flex-start}
+#hello .art{background:var(--rose);display:flex;align-items:flex-end;justify-content:center;padding:40px 24px 0;overflow:hidden}
+#hello .art svg{width:min(320px,80%);max-height:62vh}
+#look{padding:var(--gap) var(--side) 0}#look img{display:block;width:100%;max-width:1180px;height:auto;margin:auto;border:var(--rule)}
+.mid{max-width:620px;margin:auto;padding:var(--gap) 20px 0;text-align:center}.mid p{margin-top:14px;text-wrap:pretty}
+#download{scroll-margin-top:0;padding-bottom:var(--gap)}
+.get{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 20px}
+summary{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;list-style:none}summary::-webkit-details-marker{display:none}
+.mid ol{text-align:left;padding-left:1.4em;margin:16px auto 0;max-width:500px}.mid li{padding:4px 0}
+#letters{padding-top:0;padding-bottom:var(--gap)}
+#letters form{display:flex;margin:20px auto 0;max-width:430px}#letters input[type=email]{flex:1;min-width:0;height:46px;border:var(--rule);border-right:0;border-radius:0;background:#fff;padding:0 12px;font:16px var(--ui)}
+#letters .small{font-size:13px;color:#5c5c5c}
+#who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px clamp(28px,5vw,90px);background:var(--night);color:#fff;padding:clamp(40px,7vh,76px) var(--side)}#who p{padding-top:.5em;max-width:44em}
+#ends{display:grid;grid-template-columns:1fr 1fr;background:var(--rose);border-bottom:var(--rule)}#ends div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(40px,5vw,72px) 24px;text-align:center}#ends div+div{border-left:var(--rule)}#ends p{max-width:27em;text-wrap:balance}#ends img{display:block;height:clamp(96px,8.5vw,132px);width:auto}
+footer{padding:26px var(--side) 30px;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}footer nav span{margin-right:auto}footer details{margin-top:14px;font-size:12.5px;line-height:1.6}footer details p{max-width:100ch;margin-top:8px}
+@media(max-width:820px){#who,#ends{grid-template-columns:minmax(0,1fr)}#who{gap:8px}#ends div+div{border-left:0;border-top:var(--rule)}#hello{grid-template-columns:minmax(0,1fr);min-height:0}#hello .art{padding-top:28px}#hello .art svg{height:220px;width:auto}footer nav span{flex:1 0 100%}}
+@media(max-width:560px){.btn{width:100%}#letters .btn{width:auto}#look{padding-inline:0}#look img{border-inline:0;height:300px;object-fit:cover;object-position:68% 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section id="hello" data-part="hello">
+  <div><b>parchment</b><h1>a quiet wall for everything you make</h1>
+  <p>a free mac app for your pictures, songs, notes and writing. no likes, no feed, no account.</p>
+  <a class="btn" href="#download">download</a></div>
+  <div class="art"><svg viewBox="28 40 826 1060" role="img" aria-label="a medieval bunny playing the bagpipes"><defs><clipPath id="couchCut"><path clip-rule="evenodd" d="M782,44L786,62L769,92L746,125L712,160L706,174L770,165L848,162L838,182L808,211L777,239L732,268L687,285L630,293L565,292L552,295L536,317L520,346L527,385L543,430L559,495L571,570L575,640L581,710L585,760L607,796L624,828L632,840L624,848L604,862L572,861L548,838L541,852L544,885L577,890L584,930L598,985L609,1028L600,1046L574,1057L571,1082L550,1094L520,1094L489,1086L478,1060L487,1040L510,1031L534,1017L546,985L538,956L514,921L491,906L495,938L471,966L441,996L413,1036L382,1043L369,1056L330,1064L299,1061L283,1032L274,1010L287,993L325,990L350,996L367,979L383,935L396,900L402,880L390,840L380,780L380,735L390,692L397,681L350,700L309,692L268,662L248,621L245,580L260,536L236,527L224,549L213,586L203,640L191,700L185,745L198,790L211,843L175,840L159,807L125,792L95,792L68,808L44,797L32,770L38,741L59,716L99,703L110,679L128,659L138,610L150,560L158,500L170,480L178,441L162,434L156,395L173,363L199,343L239,324L309,316L333,284L373,231L383,213L414,196L455,184L510,186L548,203L568,179L598,144L638,108L699,67L744,46ZM388,270L397,300L396,330L380,356L366,366L347,350L360,312L380,272Z"/></clipPath></defs><image href="pictures/bagpipe-bunny.jpg" width="900" height="1130" clip-path="url(#couchCut)"/></svg></div>
+</section>
+<section id="look"><img src="pictures/the-wall.jpg" width="2000" height="952" alt="a parchment wall with corners for music, art and writing"></section>
+<section id="folder" class="mid" data-part="your things"><h2>your things stay yours</h2><p>everything is saved in an ordinary folder on your computer. i never see it.</p></section>
+<section id="download" class="mid" data-part="download"><h2>take it home</h2>
+  <div class="get"><a class="btn" data-get="parchment-apple-chip.dmg" href="#download">for apple chip macs</a><a class="btn" data-get="parchment-intel.dmg" href="#download">for intel macs</a></div>
+  <details><summary>which one, and how do i open it?</summary>
+  <ol><li>in the apple menu, "about this mac" says "chip" for apple or "processor" for intel. you need macos 13 or newer.</li><li>open the file you downloaded, and drag parchment into applications.</li><li>your mac will probably stop it the first time, because i'm one person and not a company registered with apple. go to system settings, then privacy &amp; security, and click "open anyway".</li></ol></details>
+</section>
+<section id="letters" class="mid" data-part="letters" data-letters><h2>little letters from me</h2><p>news about parchment, now and then.</p>
+  <form method="post" target="_blank"><input type="email" required placeholder="your email" aria-label="your email" autocomplete="email" maxlength="200"><button class="btn">send me letters</button></form><a class="btn" id="lettersLink" target="_blank" rel="noopener" style="margin-top:20px" hidden>send me letters</a>
+  <p class="small">a mailing service keeps your address for me. every letter has a link to stop them.</p></section>
+<section id="who" data-part="who made this"><h2>who made this?</h2><p>i'm camila, or ada róis when i write and make music. i'm a serial project starter (but not finisher), and having everything in one place calms my brain. that's how parchment was born.</p></section>
+<section id="ends" data-part="say hello"><div><p>got a question, or an idea to make it better? send me a <a href="mailto:heyparchment@gmail.com">carrier pigeon</a>.</p><img src="pictures/pigeon.webp" alt="a white pigeon from a medieval manuscript"></div><div><p>is this little app useful to you? do you want to support my work? <a href="https://revolut.me/cpalomo" target="_blank" rel="noopener">buy me a coffee here!</a></p><img src="pictures/squirrel.webp" alt="a red squirrel from a medieval manuscript, paw to its mouth"></div></section>
+</main>
+<footer id="credits" data-part="bottom of the page">
+  <nav aria-label="Find me elsewhere"><span>parchment</span><a href="https://www.instagram.com/sashimideatun/" target="_blank" rel="noopener">instagram</a><a href="https://www.youtube.com/@adarois" target="_blank" rel="noopener">youtube</a><a href="https://www.linkedin.com/in/camilacpdc/" target="_blank" rel="noopener">linkedin</a><a href="https://www.zig-zag.fm/user/sashimideatun" target="_blank" rel="noopener">zig-zag</a></nav>
+  <details><summary>picture credits &amp; privacy</summary><p>this page has no cookies and nothing that follows you around. it's kept on github, which sees your ip address when you visit, as any website would.</p><p>© 2026 camila / ada róis. the reading dog and the bagpipe bunny: breviary of renaud de bar, about 1302–1305, bibliothèque d'études de verdun, ms. 107, f. 6 and 101, photos by irht-cnrs, cropped (<a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener">cc by-nc 3.0</a>). the sea creatures, the pigeon and the squirrel: jacob van maerlant, der naturen bloeme, about 1350, koninklijke bibliotheek, the hague, ka 16. the forest plants: a herbal made in salerno, about 1280–1310, british library, egerton ms 747 (both public domain). the rising sun: splendor solis, 1582, british library, harley ms 3469. the sheep pen: luttrell psalter, about 1325–1340, british library, add ms 42130. the acanthus: karl blossfeldt, 1928.</p></details>
+</footer>
+<script src="dress.js"></script><script src="settings.js"></script><script src="changes.js"></script>
+<script>
+"use strict";
+(() => {
+  const s = window.SETTINGS || {}, l = s.letters, preview = parent !== window && !!parent.draftNow;
+  const user = s.user || (/^([a-z\d-]+)\.github\.io$/i.exec(location.hostname) || [])[1];
+  if (user) document.querySelectorAll("[data-get]").forEach(a => a.href = `https://github.com/${user}/${s.repo || "parchment"}/releases/latest/download/${a.dataset.get}`);
+  const form = document.querySelector("#letters form"), link = document.getElementById("lettersLink");
+  if (l?.link) { form.hidden = true; link.hidden = false; link.href = l.link; }
+  else if (l?.action) {
+    form.action = l.action; form.querySelector("input").name = l.email;
+    for (const [name, value, trap] of l.hidden || []) { const i = document.createElement("input"); i.name = name; i.value = value; if (trap) { i.tabIndex = -1; i.autocomplete = "off"; i.setAttribute("aria-hidden", "true"); i.style.cssText = "position:absolute;left:-5000px"; } else i.type = "hidden"; form.append(i); }   // the trap catches robots
+  } else if (!preview) { document.querySelectorAll("[data-letters]").forEach(n => n.hidden = true); }
+  if (preview) document.querySelectorAll("details").forEach(d => d.open = true);
+  Site.apply(window.CHANGES);
+})();
+</script>
+</body>
+</html>
